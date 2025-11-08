@@ -18,6 +18,7 @@ export default class Core {
      * 		allowInterruption?: boolean,
      * 		bypassCache?: boolean,
      * 		enablePrefetch?: boolean,
+     * 		linkToSelf?: boolean,
      * 		renderers?: Object.<string, typeof Renderer>,
      * 		transitions?: Object.<string, typeof Transition>,
      * 		reloadJsFilter?: boolean|function(HTMLElement): boolean,
@@ -30,6 +31,7 @@ export default class Core {
         allowInterruption?: boolean;
         bypassCache?: boolean;
         enablePrefetch?: boolean;
+        linkToSelf?: boolean;
         renderers?: {
             [x: string]: typeof Renderer;
         };
@@ -68,6 +70,7 @@ export default class Core {
     allowInterruption: boolean;
     bypassCache: boolean;
     enablePrefetch: boolean;
+    linkToSelf: boolean;
     isPopping: boolean;
     currentLocation: {
         raw: string;

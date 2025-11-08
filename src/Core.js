@@ -45,6 +45,7 @@ export default class Core {
 	 * 		allowInterruption?: boolean,
 	 * 		bypassCache?: boolean,
 	 * 		enablePrefetch?: boolean,
+	 * 		linkToSelf?: boolean,
 	 * 		renderers?: Object.<string, typeof Renderer>,
 	 * 		transitions?: Object.<string, typeof Transition>,
 	 * 		reloadJsFilter?: boolean|function(HTMLElement): boolean,
@@ -58,6 +59,7 @@ export default class Core {
 			allowInterruption = false,
 			bypassCache = false,
 			enablePrefetch = true,
+			linkToSelf = false,
 			renderers = {
 				default: Renderer
 			},
@@ -79,6 +81,7 @@ export default class Core {
 		this.allowInterruption = allowInterruption
 		this.bypassCache = bypassCache
 		this.enablePrefetch = enablePrefetch
+		this.linkToSelf = linkToSelf
 		this.cache = new Map()
 		this.isPopping = false
 
@@ -425,7 +428,15 @@ export default class Core {
 
 			// a click to the current URL was detected
 			if (!this.currentLocation.hasHash && !target.hasHash) {
-				e.preventDefault()
+				if (this.linkToSelf) {
+					// Allow self-navigation when linkToSelf is enabled
+					e.preventDefault()
+					// noinspection JSIgnoredPromiseFromCall
+					this.navigateTo(target.raw, e.currentTarget.dataset.transition || false, e.currentTarget).catch(err => console.warn(err))
+				} else {
+					// Default behavior: prevent navigation to the same URL
+					e.preventDefault()
+				}
 			}
 		}
 	}
